@@ -3,21 +3,22 @@ package mesheikbrown;
 public class Customer {
 
     private String name;
-    private String phoneNumber;
-    private int points;
+    private String email;
+    private int drinksPurchased;
+
 
     //Default constructor
     Customer() {
         name = "";
-        phoneNumber = "";
-        points = 0;
+        email = "";
+        drinksPurchased = 0;
     }
 
     // Parameterized Constructor
-    Customer(String name, String phoneNumber, int points) {
+    public Customer(String name, String email) {
         this.name = name;
-        this.phoneNumber = phoneNumber;
-        this.points = points;
+        this.email = email;
+        this.drinksPurchased = 0;
     }
 
     //Getter
@@ -25,12 +26,12 @@ public class Customer {
         return name;
     }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
+    public String getEmail() {
+        return email;
     }
 
-    public int getPoints() {
-        return points;
+    public int getDrinksPurchased() {
+        return drinksPurchased;
     }
 
     //Setter
@@ -39,35 +40,19 @@ public class Customer {
         this.name = name;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public void setPoints(int points) {
-        this.points = points;
+    public void purchaseDrink() {
+        drinksPurchased++;
     }
 
     // Add points to the customer's total
-    public void addPoints(int amount) {
-        if (amount > 0) {
-            points = amount;
-        } else {
-            System.out.println("Cannot add negative point !");
-        }
-
+    public boolean hasReward() {
+        return drinksPurchased >= 5;
     }
 
-    //Check of the customer has enough points for a reward
-    public boolean hasRewards(){
-        return points >= 5;
-    }
-
-    // Use a reward and subtract points
     public void useReward() {
-        if (points >= 5) {
-            points -= 5;
-            System.out.println("Reward used! 5 points deducted.");
-        }
-
-
-}}
+        drinksPurchased = 0;
+    }}

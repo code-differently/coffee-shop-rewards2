@@ -2,25 +2,30 @@ package mesheikbrown;
 
 public class Purchase {
 
-    private double amount;
+    private Customer customer;
+    private CoffeeItem drink;
 
-    public Purchase(double amount){
-        this.amount = amount;
-    }
-
-    public int calculatePoints(){
-        return (int) (amount / 5);
-    }
-
-    public void  givePoints(Customer customer){
-        int pointsEarned = calculatePoints();
-        customer.addPoints(pointsEarned);
-        System.out.println(customer.getName() + " earned " + pointsEarned + " points! ");
-    }
-
-    public double getAmount() {
-        return amount;
+    public Purchase(Customer customer, CoffeeItem drink) {
+        this.customer = customer;
+        this.drink = drink;
     }
 
 
+    public void completePurchase() {
+
+        // Check for reward
+        if (customer.hasReward()) {
+            System.out.println("CONGRATS!!! " + customer.getName() +
+                    "! Your " + drink.getName() + " is FREE!");
+            customer.useReward();
+        } else {
+            System.out.println(customer.getName() + " purchased a " +
+                    drink.getName() + " ($" + drink.getPrice() + ")");
+            customer.purchaseDrink();
+
+        }
+
+        // Show progress toward next reward
+        System.out.println("Drinks toward reward: " + customer.getDrinksPurchased() + "/5");
+    }
 }
