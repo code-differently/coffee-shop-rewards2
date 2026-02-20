@@ -1,17 +1,59 @@
 package org.codedifferently;
 
+import java.util.Random;
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        Scanner sc = new Scanner(System.in);
+        int drinkCount =1;
+        boolean storeOpen = true;
+        CoffeeItem drink1 = new CoffeeItem("Sugar Cookie Latte", 8);
+        CoffeeItem drink2 = new CoffeeItem("Acai Berry Blast", 7);
+        CoffeeItem drink3 = new CoffeeItem("Henny y Horchata", 13);
+        double tab = 0;
+        Customer cust1 = null;
+        while (storeOpen) {
+            cust1 = Customer.greetCustomer();
+            System.out.println("What would you like to order?");
+            System.out.println("1." + drink1.getItemName() + "- $" + drink1.getPrice());
+            System.out.println("2." + drink2.getItemName() + "- $" + drink2.getPrice());
+            System.out.println("3." + drink3.getItemName() + "- $" + drink3.getPrice());
+            int menuSelection = sc.nextInt();
+            switch (menuSelection) {
+                case 1:
+                    drinkCount+=cust1.addDrink(drink1);
+                    tab += cust1.calcTotalCost(drink1);
+                    break;
+                case 2:
+                    drinkCount+=cust1.addDrink(drink2);
+                    tab += cust1.calcTotalCost(drink2);
+                    break;
+                case 3:
+                    drinkCount+=cust1.addDrink(drink3);
+                    tab += cust1.calcTotalCost(drink3);
+                    break;
+                case 4:
+                    System.out.println("Store closing. See you next business day!");
+                    storeOpen = false;
+                    break;
+                case 0:
+                    break;
+                default:
+                    System.out.println("Invalid selection - please try again:");
+            }
+            if (!storeOpen) break;
         }
+        int menuSelection;
+        int drinksPurchased;
+        System.out.println("Customer: " + cust1.getName() + "| Drinks purchased: " + drinkCount);
+        System.out.println("You're total due is "+ tab);
+
     }
-}
+
+
+
+    }
+
