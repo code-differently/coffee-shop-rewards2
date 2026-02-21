@@ -5,14 +5,12 @@ import java.util.Scanner;
 public class Customer {
     private String name;
     private String email;
-    private static int drinksPurchased;
+    private int drinksPurchased;
     private static double budget;
-    private static String itemSelected;
     private static double tab;
     CoffeeItem coffee = new CoffeeItem();
 
     static Scanner sc = new Scanner(System.in);
-
 
     public Customer(String name, String email, int drinksPurchased){
         this.name=name;
@@ -38,28 +36,35 @@ public class Customer {
         this.email = email;
     }
 
-    public static int getDrinksPurchased() {
+    public int getDrinksPurchased() {
         return drinksPurchased;
     }
 
-    public void setDrinksPurchased(int drinksPurchased) {
-        this.drinksPurchased = drinksPurchased;
-    }
-
-    public int addDrink(CoffeeItem coffee){
-        itemSelected=coffee.getItemName();
-        if(drinksPurchased%5!=0){
-            tab += coffee.getPrice();
-            System.out.println(itemSelected +" has been and added to cart.");
-            System.out.println("Your tab is: "+ tab);
-        }else
-            System.out.println("Every 5th drink is free, so this one's on us!");
-        System.out.println("Your tab is: "+ tab);
+    public int addDrink(CoffeeItem coffee) {
+        String itemSelected = coffee.getItemName();
         drinksPurchased++;
+        if (drinksPurchased % 5 != 0) {
+            tab += coffee.getPrice();
+            System.out.println(itemSelected + " has been and added to cart.");
+        } else {
+            System.out.println("Every 5th drink is free, so this one's on us!");
+            System.out.println("Your tab is: "+ tab);
+        }
         return drinksPurchased;
     }
+    public double addDrinkCost(CoffeeItem coffee){
+    String itemSelected = coffee.getItemName();
+        if (drinksPurchased % 5 != 0) {
+            tab += coffee.getPrice();
+        System.out.println("Your tab is: " + tab);
+    } else {
+        System.out.println("Every 5th drink is free, so this one's on us!");
+        System.out.println("Your tab is: "+ tab);
+    }return tab;
+        }
+
     public double calcTotalCost(CoffeeItem item){
-        tab+=item.getPrice();
+        tab=item.getPrice();
         return tab;
     }
     public static Customer greetCustomer(){
